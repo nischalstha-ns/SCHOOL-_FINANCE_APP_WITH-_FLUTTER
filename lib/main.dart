@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import 'package:universal_platform/universal_platform.dart';
 import 'screens/home_screen.dart';
 import 'providers/finance_provider.dart';
+import 'models/student.dart';
 
 void main() {
   runApp(const SchoolFinanceApp());

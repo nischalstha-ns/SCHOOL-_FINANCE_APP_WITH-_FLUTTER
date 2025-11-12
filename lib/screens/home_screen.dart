@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:universal_platform/universal_platform.dart';
+import 'package:provider/provider.dart';
+import '../providers/finance_provider.dart';
+import 'students_screen.dart';
+import 'reports_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -41,19 +45,19 @@ class HomeScreen extends StatelessWidget {
             onTap: () {},
           ),
           ListTile(
-            leading: const Icon(Icons.account_balance_wallet),
-            title: Text('Expenses', style: TextStyle(fontSize: 16.sp)),
-            onTap: () {},
+            leading: const Icon(Icons.people),
+            title: Text('Students', style: TextStyle(fontSize: 16.sp)),
+            onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const StudentsScreen())),
           ),
           ListTile(
-            leading: const Icon(Icons.receipt),
-            title: Text('Income', style: TextStyle(fontSize: 16.sp)),
+            leading: const Icon(Icons.account_balance_wallet),
+            title: Text('Payments', style: TextStyle(fontSize: 16.sp)),
             onTap: () {},
           ),
           ListTile(
             leading: const Icon(Icons.analytics),
             title: Text('Reports', style: TextStyle(fontSize: 16.sp)),
-            onTap: () {},
+            onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const ReportsScreen())),
           ),
         ],
       ),
@@ -74,19 +78,19 @@ class HomeScreen extends StatelessWidget {
             onTap: () {},
           ),
           ListTile(
-            leading: const Icon(Icons.account_balance_wallet),
-            title: const Text('Expenses'),
-            onTap: () {},
+            leading: const Icon(Icons.people),
+            title: const Text('Students'),
+            onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const StudentsScreen())),
           ),
           ListTile(
-            leading: const Icon(Icons.receipt),
-            title: const Text('Income'),
+            leading: const Icon(Icons.account_balance_wallet),
+            title: const Text('Payments'),
             onTap: () {},
           ),
           ListTile(
             leading: const Icon(Icons.analytics),
             title: const Text('Reports'),
-            onTap: () {},
+            onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const ReportsScreen())),
           ),
         ],
       ),
@@ -94,28 +98,32 @@ class HomeScreen extends StatelessWidget {
   }
 
   Widget _buildMainContent() {
-    return Padding(
-      padding: EdgeInsets.all(16.w),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text('Welcome to School Finance App', style: TextStyle(fontSize: 24.sp, fontWeight: FontWeight.bold)),
-          SizedBox(height: 20.h),
-          Expanded(
-            child: GridView.count(
-              crossAxisCount: _getCrossAxisCount(),
-              crossAxisSpacing: 16.w,
-              mainAxisSpacing: 16.h,
-              children: [
-                _buildCard('Total Balance', '\$5,240', Icons.account_balance, Colors.green),
-                _buildCard('Monthly Expenses', '\$1,850', Icons.trending_down, Colors.red),
-                _buildCard('Monthly Income', '\$3,200', Icons.trending_up, Colors.blue),
-                _buildCard('Pending Bills', '5', Icons.pending_actions, Colors.orange),
-              ],
-            ),
+    return Consumer<FinanceProvider>(
+      builder: (context, provider, child) {
+        return Padding(
+          padding: EdgeInsets.all(16.w),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text('School Finance Dashboard', style: TextStyle(fontSize: 24.sp, fontWeight: FontWeight.bold)),
+              SizedBox(height: 20.h),
+              Expanded(
+                child: GridView.count(
+                  crossAxisCount: _getCrossAxisCount(),
+                  crossAxisSpacing: 16.w,
+                  mainAxisSpacing: 16.h,
+                  children: [
+                    _buildCard('Total Students', '${provider.totalStudents}', Icons.people, Colors.blue),
+                    _buildCard('Total Revenue', '\$${provider.totalRevenue.toStringAsFixed(0)}', Icons.trending_up, Colors.green),
+                    _buildCard('Pending Amount', '\$${provider.totalPending.toStringAsFixed(0)}', Icons.pending_actions, Colors.orange),
+                    _buildCard('Overdue Payments', '${provider.overdueCount}', Icons.warning, Colors.red),
+                  ],
+                ),
+              ),
+            ],
           ),
-        ],
-      ),
+        );
+      },
     );
   }
 
