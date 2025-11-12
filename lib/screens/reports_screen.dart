@@ -44,7 +44,7 @@ class ReportsScreen extends StatelessWidget {
           children: [
             Expanded(child: _buildReportCard('Collection Rate', '${((provider.totalRevenue / (provider.totalRevenue + provider.totalPending)) * 100).toStringAsFixed(1)}%', Colors.green)),
             SizedBox(width: 8.w),
-            Expanded(child: _buildReportCard('Average Fee', '\\$${(provider.totalRevenue / provider.totalStudents).toStringAsFixed(0)}', Colors.blue)),
+            Expanded(child: _buildReportCard('Average Fee', '\$${provider.totalStudents > 0 ? (provider.totalRevenue / provider.totalStudents).toStringAsFixed(0) : '0'}', Colors.blue)),
           ],
         ),
       ],
@@ -88,8 +88,8 @@ class ReportsScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Students: ${stats['count']} • Revenue: \\$${stats['revenue'].toStringAsFixed(0)}'),
-                Text('Pending: \\$${stats['pending'].toStringAsFixed(0)}', 
+                Text('Students: ${stats['count']} • Revenue: \$${stats['revenue'].toStringAsFixed(0)}'),
+                Text('Pending: \$${stats['pending'].toStringAsFixed(0)}', 
                      style: TextStyle(color: Colors.orange, fontSize: 12.sp)),
               ],
             ),

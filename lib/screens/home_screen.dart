@@ -17,16 +17,16 @@ class HomeScreen extends StatelessWidget {
         backgroundColor: Colors.blue.shade600,
         foregroundColor: Colors.white,
       ),
-      body: _buildBody(),
-      drawer: UniversalPlatform.isMobile ? _buildDrawer() : null,
+      body: _buildBody(context),
+      drawer: UniversalPlatform.isMobile ? _buildDrawer(context) : null,
     );
   }
 
-  Widget _buildBody() {
+  Widget _buildBody(BuildContext context) {
     if (UniversalPlatform.isDesktop || UniversalPlatform.isWeb) {
       return Row(
         children: [
-          SizedBox(width: 250.w, child: _buildSidebar()),
+          SizedBox(width: 250.w, child: _buildSidebar(context)),
           Expanded(child: _buildMainContent()),
         ],
       );
@@ -34,7 +34,7 @@ class HomeScreen extends StatelessWidget {
     return _buildMainContent();
   }
 
-  Widget _buildSidebar() {
+  Widget _buildSidebar(BuildContext context) {
     return Container(
       color: Colors.grey.shade100,
       child: ListView(
@@ -64,7 +64,7 @@ class HomeScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildDrawer() {
+  Widget _buildDrawer(BuildContext context) {
     return Drawer(
       child: ListView(
         children: [
